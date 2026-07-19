@@ -1,0 +1,38 @@
+WAREHOUSE INVENTORY AGENT DIALOGUE
+KQML envelope with KIF content
+
+MESSAGE 1: Alice -> Bob
+(ask-one
+  :sender Alice
+  :receiver Bob
+  :reply-with stock-query-001
+  :language KIF
+  :ontology warehouse-inventory
+  :content (available-stock television-50-inch ?quantity))
+
+MESSAGE 2: Bob -> Alice
+(tell
+  :sender Bob
+  :receiver Alice
+  :in-reply-to stock-query-001
+  :language KIF
+  :ontology warehouse-inventory
+  :content (available-stock television-50-inch 24))
+
+MESSAGE 3: Alice -> Bob
+(ask-one
+  :sender Alice
+  :receiver Bob
+  :reply-with hdmi-query-001
+  :language KIF
+  :ontology warehouse-inventory
+  :content (hdmi-slot-count television-50-inch ?slot-count))
+
+MESSAGE 4: Bob -> Alice
+(tell
+  :sender Bob
+  :receiver Alice
+  :in-reply-to hdmi-query-001
+  :language KIF
+  :ontology warehouse-inventory
+  :content (hdmi-slot-count television-50-inch 3))

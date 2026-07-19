@@ -1,0 +1,77 @@
+{
+  "exercise": "Creating Agent Dialogues",
+  "domain": "multi-agent systems",
+  "scenario": "warehouse inventory procurement",
+  "content_language": "KIF",
+  "message_language": "KQML",
+  "messages": [
+    {
+      "performative": "ask-one",
+      "sender": "Alice",
+      "receiver": "Bob",
+      "reply_with": "stock-query-001",
+      "in_reply_to": null,
+      "language": "KIF",
+      "ontology": "warehouse-inventory",
+      "content": {
+        "predicate": "available-stock",
+        "arguments": [
+          "television-50-inch",
+          "?quantity"
+        ],
+        "serialised_content": "(available-stock television-50-inch ?quantity)"
+      }
+    },
+    {
+      "performative": "tell",
+      "sender": "Bob",
+      "receiver": "Alice",
+      "reply_with": null,
+      "in_reply_to": "stock-query-001",
+      "language": "KIF",
+      "ontology": "warehouse-inventory",
+      "content": {
+        "predicate": "available-stock",
+        "arguments": [
+          "television-50-inch",
+          "24"
+        ],
+        "serialised_content": "(available-stock television-50-inch 24)"
+      }
+    },
+    {
+      "performative": "ask-one",
+      "sender": "Alice",
+      "receiver": "Bob",
+      "reply_with": "hdmi-query-001",
+      "in_reply_to": null,
+      "language": "KIF",
+      "ontology": "warehouse-inventory",
+      "content": {
+        "predicate": "hdmi-slot-count",
+        "arguments": [
+          "television-50-inch",
+          "?slot-count"
+        ],
+        "serialised_content": "(hdmi-slot-count television-50-inch ?slot-count)"
+      }
+    },
+    {
+      "performative": "tell",
+      "sender": "Bob",
+      "receiver": "Alice",
+      "reply_with": null,
+      "in_reply_to": "hdmi-query-001",
+      "language": "KIF",
+      "ontology": "warehouse-inventory",
+      "content": {
+        "predicate": "hdmi-slot-count",
+        "arguments": [
+          "television-50-inch",
+          "3"
+        ],
+        "serialised_content": "(hdmi-slot-count television-50-inch 3)"
+      }
+    }
+  ]
+}
